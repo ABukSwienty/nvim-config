@@ -163,6 +163,25 @@ Leader = Space. `Space f k` searches all keymaps.
 | `Space h d`               | Diff file                              |
 | `dih` / `vih`             | Delete / select hunk (text object)     |
 
+## Git diff view (diffview)
+
+Opens in its own tab: file list on the left, side-by-side diff on the right.
+
+| Keys                      | Action                                                  |
+| ------------------------- | ------------------------------------------------------- |
+| `Space g d`               | Toggle diff of all uncommitted changes                  |
+| `Space g h`               | History of current file (visual: of selected lines)     |
+| `Space g H`               | History of the whole branch                             |
+| `:DiffviewOpen main`      | Compare working tree against `main` (any branch/commit) |
+| `:DiffviewOpen main...HEAD` | Changes on this branch since it left `main` (PR view) |
+| `Tab` / `Shift-Tab`       | Next / previous file                                    |
+| `-` (file list)           | Stage / unstage file                                    |
+| `S` / `U` (file list)     | Stage all / unstage all                                 |
+| `]c` / `[c`               | Next / previous change in the diff                      |
+| `Space e` / `Space b`     | Focus / toggle the file list                            |
+| `g?`                      | Show all keys                                           |
+| `:DiffviewClose`          | Close (or `Space g d` again)                            |
+
 ## Debugging (nvim-dap)
 
 TS/JS runs under Node with `--experimental-transform-types` (enums work). Values show inline while paused.

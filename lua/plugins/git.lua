@@ -51,3 +51,21 @@ require("gitsigns").setup({
 		map({ "o", "x" }, "ih", gs.select_hunk, "Select hunk")
 	end,
 })
+
+vim.pack.add({
+	"https://github.com/sindrets/diffview.nvim", -- no semver tags
+})
+
+require("diffview").setup({})
+
+-- Diffview: toggle the changes view, browse history
+vim.keymap.set("n", "<leader>gd", function()
+	if require("diffview.lib").get_current_view() then
+		vim.cmd.DiffviewClose()
+	else
+		vim.cmd.DiffviewOpen()
+	end
+end, { desc = "Toggle diff view (uncommitted changes)" })
+vim.keymap.set("n", "<leader>gh", "<cmd>DiffviewFileHistory %<CR>", { desc = "File history (current file)" })
+vim.keymap.set("n", "<leader>gH", "<cmd>DiffviewFileHistory<CR>", { desc = "Branch history (all commits)" })
+vim.keymap.set("v", "<leader>gh", ":DiffviewFileHistory<CR>", { desc = "History of selected lines" })
