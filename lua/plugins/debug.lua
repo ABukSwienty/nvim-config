@@ -46,6 +46,19 @@ for _, ft in ipairs({ "typescript", "javascript" }) do
 	dap.configurations[ft] = {
 		vim.tbl_extend("force", node, { name = "Step through file (pause on line 1)", program = "${file}", stopOnEntry = true }),
 		vim.tbl_extend("force", node, { name = "Run file (stops at breakpoints)", program = "${file}" }),
+		vim.tbl_extend("force", node, { name = "Just run file (ignore breakpoints)", program = "${file}", noDebug = true }),
+		-- node --watch: rerun on every save until stopped with <leader>dq
+		vim.tbl_extend("force", node, {
+			name = "Watch file: rerun on save (ignore breakpoints)",
+			program = "${file}",
+			runtimeArgs = vim.list_extend({ "--watch" }, node_flags),
+			noDebug = true,
+		}),
+		vim.tbl_extend("force", node, {
+			name = "Watch file: rerun on save (stops at breakpoints)",
+			program = "${file}",
+			runtimeArgs = vim.list_extend({ "--watch" }, node_flags),
+		}),
 		-- Like `node file.ts < input`; can't pause on line 1, so set a breakpoint first
 		vim.tbl_extend("force", node, {
 			name = "Run file with piped input (stops at breakpoints)",
@@ -78,7 +91,14 @@ end, "Debug: hover value")
 set("n", "<leader>dl", dap.run_last, "Debug: rerun last")
 set("n", "<leader>dq", function()
 	if dap.session() then
-		dap.terminate()
+		-- incl. child sessions (--watch reruns); close the output pane too, in one press
+		dap.terminate({
+			all = true,
+			hierarchy = true,
+			on_done = vim.schedule_wrap(function()
+				require("dap-view").close(true)
+			end),
+		})
 	else
 		require("dap-view").close(true) -- nothing running: close leftover output pane
 	end

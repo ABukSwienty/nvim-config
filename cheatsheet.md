@@ -169,12 +169,13 @@ TS/JS runs under Node with `--experimental-transform-types` (enums work). Values
 
 | Keys                      | Action                                                         |
 | ------------------------- | -------------------------------------------------------------- |
-| `Space d s`               | Start (step through / run / piped input); continue if paused   |
+| `Space d s`               | Start (step through / run / just run / watch / piped); continue if paused |
+| Watch options             | Rerun on every save, with or without breakpoints; `Space d q` stops       |
 | `Space d b` / `Space d B` | Toggle breakpoint / conditional breakpoint                     |
 | `Space d c`               | Run to cursor (no breakpoint needed)                           |
 | `Space d h`               | Hover value under cursor (expand objects)                      |
 | `Space d v`               | Toggle debug panel (scopes, stack, REPL; opens automatically)  |
-| `Space d l` / `Space d q` | Rerun last / stop (or close output pane once finished)         |
+| `Space d l` / `Space d q` | Rerun last / stop and close the output pane                    |
 | `Space d t`               | Debug Go test under cursor                                     |
 | `Right` / `Left`          | Step over / continue (only while debugging)                    |
 | `Down` / `Up`             | Step into / step out (only while debugging)                    |

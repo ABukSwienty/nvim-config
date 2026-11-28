@@ -4,6 +4,7 @@ vim.pack.add({
 
 require('dashboard').setup({
   theme = 'hyper',
+  change_to_vcs_root = true,           -- opening a recent file :lcd's to its git root
   config = {
     week_header = { enable = true },   -- header with date and time
 
@@ -11,8 +12,24 @@ require('dashboard').setup({
       { desc = ' Find file', group = 'Label', key = 'f', action = 'Telescope find_files' },
       { desc = ' Recent', group = 'Label', key = 'r', action = 'Telescope oldfiles' },
       { desc = ' Grep', group = 'Label', key = 'g', action = 'Telescope live_grep' },
+      -- Pick any file under ~, open it, and make its git root the cwd (so grep/find stay in the project)
       { desc = ' Projects', group = 'Label', key = 'p', action = function()
-          require('telescope.builtin').find_files({ cwd = '~' })
+          require('telescope.builtin').find_files({
+            cwd = '~',
+            attach_mappings = function(prompt_bufnr)
+              local actions = require('telescope.actions')
+              actions.select_default:replace(function()
+                local entry = require('telescope.actions.state').get_selected_entry()
+                actions.close(prompt_bufnr)
+                if not entry then return end
+                local file = vim.fs.joinpath(vim.fs.normalize('~'), entry.value)
+                local root = vim.fs.root(file, '.git') or vim.fs.dirname(file)
+                vim.cmd.cd(root)
+                vim.cmd.edit(vim.fn.fnameescape(file))
+              end)
+              return true
+            end,
+          })
         end },
       { desc = ' Config', group = 'Label', key = 'c', action = 'edit ' .. vim.fn.stdpath('config') .. '/init.lua' },
       { desc = ' Quit', group = 'Label', key = 'q', action = 'qa' },
