@@ -66,6 +66,14 @@ vim.keymap.set("n", "<leader>gd", function()
 		vim.cmd.DiffviewOpen()
 	end
 end, { desc = "Toggle diff view (uncommitted changes)" })
+-- Branch diff: `base...HEAD` = only what this branch changed since it split off base (like a PR)
+vim.keymap.set("n", "<leader>gD", function()
+	vim.ui.input({ prompt = "Diff against branch: ", default = "main" }, function(base)
+		if base and base ~= "" then
+			vim.cmd.DiffviewOpen(base .. "...HEAD")
+		end
+	end)
+end, { desc = "Diff branch against base (PR view)" })
 vim.keymap.set("n", "<leader>gh", "<cmd>DiffviewFileHistory %<CR>", { desc = "File history (current file)" })
 vim.keymap.set("n", "<leader>gH", "<cmd>DiffviewFileHistory<CR>", { desc = "Branch history (all commits)" })
 vim.keymap.set("v", "<leader>gh", ":DiffviewFileHistory<CR>", { desc = "History of selected lines" })
